@@ -1,5 +1,8 @@
+"""La cabeza del gato: una esfera achatada, de color naranja."""
+
 NARANJA = (235, 125, 35)
 NARANJA_CLARO = (250, 165, 80)
+NARANJA_OSCURO = (190, 85, 20)
 
 ANCHO = 11
 ALTO = 9
@@ -8,7 +11,11 @@ GROSOR = 0.2
 
 
 def elegir_color(x, y, z):
-    """Más claro abajo (mejillas y boca), más oscuro arriba."""
+    """Rayas oscuras arriba y a los costados; más claro abajo."""
+    if y >= 4 and z >= 0 and x in (-3, 0, 3):
+        return NARANJA_OSCURO
+    if abs(x) >= ANCHO - 3 and y % 3 == 0:
+        return NARANJA_OSCURO
     if y < -ALTO * 0.3:
         return NARANJA_CLARO
     return NARANJA
