@@ -1,4 +1,3 @@
-"""voxel-wilson: punto de entrada del programa."""
 import math
 
 import pygame
@@ -6,6 +5,7 @@ import pygame
 from app import config
 from app.modelos.gato import crear_gato
 from app.motor import dibujar
+from app.texto import dibujar_texto
 
 
 def main():
@@ -27,6 +27,7 @@ def main():
 
         pantalla.fill(config.FONDO)
         dibujar(pantalla, voxels, angulo, flotacion)
+        dibujar_texto(pantalla, config.DEDICATORIA, config.ALTURA_TEXTO)
         pygame.display.flip()
         reloj.tick(config.FPS)
 
